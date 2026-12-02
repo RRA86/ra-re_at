@@ -226,7 +226,9 @@ input, select, textarea {
 		transform: translate3d(0,0,0);
 	/* Set your background with this */
 
-		background: #348cb2 url("images/bg.jpg") center !important;
+		/* background: #348cb2 url("images/bg.jpg") center !important; */
+		background-color: #348cb2;
+		background-position: center center !important;
 		background-repeat: no-repeat !important;
 		background-size: 100% auto !important;
 		height: 100%;
@@ -236,6 +238,25 @@ input, select, textarea {
 		top: 0;		
 		width: 100% !important;
 	}
+
+   /* Verhältnis kleiner als 1:1 (Höhe größer als Breite) -> Bild A */
+   @media (max-aspect-ratio: 1/1) {
+     #bg {
+       background-image: url("images/bg2.jpg");
+     }
+   }
+
+   /* Verhältnis größer als 1:1 (Breite größer als Höhe) -> Bild B */
+   @media (min-aspect-ratio: 1/1) {
+     #bg {
+       background-image: url("images/bg.jpg");
+     }
+   }
+
+
+
+
+
 
 	@-moz-keyframes bg {
 		0% {
